@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navidad: lo que marca la báscula no es grasa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,800;1,900&display=swap');
+:root{--y:#FFD60A;--k:#0E0E0E;--k2:#1C1C1C;--g:#8a8a8a;--w:#fff;--soft:#F6F5F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--k);color:var(--w);line-height:1.55;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:900;font-style:italic;line-height:1.05;letter-spacing:-.5px}
+.hl{background:var(--y);color:var(--k);padding:0 6px}
+.kicker{display:inline-block;background:var(--y);color:var(--k);font-weight:900;font-style:italic;font-size:12px;padding:5px 12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+section{padding:56px 0;border-bottom:1px solid #262626}
+.hero{padding:64px 0 48px;background:radial-gradient(circle at 90% 0%,rgba(255,214,10,.22),transparent 55%)}
+.hero h1{font-size:clamp(34px,9vw,52px);margin-bottom:18px}
+.hero p{color:#ddd;font-size:18px;max-width:30em}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.nav a{color:var(--k);background:var(--y);text-decoration:none;font-weight:900;font-style:italic;padding:10px 16px;border-radius:30px;font-size:14px}
+h2{font-size:clamp(28px,7vw,38px);margin-bottom:16px}
+p{margin-bottom:14px;color:#e6e6e6}
+.card{background:var(--k2);border-left:5px solid var(--y);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:6px;color:var(--y)}
+.card p{margin:0;color:#ddd;font-size:15px}
+.big{background:var(--y);color:var(--k);border-radius:18px;padding:24px;margin:22px 0;text-align:center}
+.big b{display:block;font-weight:900;font-style:italic;font-size:44px;line-height:1}
+.big span{font-weight:600;font-size:15px}
+/* calculadora */
+.calc{background:var(--k2);border-radius:20px;padding:20px;margin-top:18px}
+.gasto{margin-bottom:20px}
+.gasto label{font-weight:800;display:block;margin-bottom:4px}
+.gasto small{color:var(--g);display:block;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--y);height:34px}
+.gval{font-weight:900;font-style:italic;font-size:26px;color:var(--y)}
+.grupo{font-weight:900;font-style:italic;color:var(--y);margin:20px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:1px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2c2c2c}
+.item .n{flex:1;font-weight:600;font-size:15px;line-height:1.3}
+.item .n small{display:block;color:var(--g);font-weight:400;font-size:12px}
+.ctr{display:flex;align-items:center;gap:0}
+.ctr button{width:40px;height:40px;border:0;background:#2e2e2e;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.ctr button:first-child{border-radius:10px 0 0 10px}.ctr button:last-child{border-radius:0 10px 10px 0;background:var(--y);color:var(--k)}
+.ctr output{min-width:36px;text-align:center;font-weight:900;font-size:17px}
+.res{background:var(--w);color:var(--k);border-radius:18px;padding:22px;margin-top:22px}
+.res .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #ccc;font-size:15px}
+.res .row b{font-weight:900}
+.fat{font-weight:900;font-style:italic;font-size:46px;line-height:1;margin:16px 0 4px}
+.bar{height:18px;background:#e8e8e8;border-radius:10px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--k);width:0;transition:width .4s}
+.msg{margin-top:14px;font-weight:600;font-size:15px}
+.reset{margin-top:14px;background:none;border:2px solid #444;color:#ddd;border-radius:30px;padding:10px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+/* equivalencias */
+.eq{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.eq div{background:var(--k2);border-radius:14px;padding:16px;text-align:center}
+.eq b{display:block;font-weight:900;font-style:italic;font-size:30px;color:var(--y);line-height:1.05}
+.eq span{font-size:13px;color:#ccc}
+.note{color:var(--g);font-size:13px}
+.pasos .p{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.pasos .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--y);color:var(--k);font-weight:900;font-style:italic;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pasos b{display:block;font-weight:800;margin-bottom:2px}
+.pasos p{margin:0;font-size:15px}
+footer{padding:44px 0 60px;text-align:center}
+footer b{color:var(--y);font-weight:900;font-style:italic;font-size:20px}
+@media(max-width:380px){.item .n{font-size:14px}}
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+<div class="kicker">Navidad · para mis clientes</div>
+<h1>Lo que ves en la báscula estas fiestas <span class="hl">no es grasa</span></h1>
+<p>Sube el número, te agobias y piensas que lo has estropeado todo. Aquí te explico qué es ese peso, cuánta grasa podrías ganar de verdad y qué hacer. Spoiler: disfrutar.</p>
+<div class="nav"><a href="#peso">1 · Qué es ese peso</a><a href="#calc">2 · Calculadora</a><a href="#real">3 · 1 kg real</a><a href="#hacer">4 · Qué hacer</a></div>
+</div></header>
+
+<section id="peso"><div class="wrap">
+<div class="kicker">Parte 1</div>
+<h2>Qué es ese peso <span class="hl">de más</span></h2>
+<p>Si mañana te subes y marca 1 o 2 kilos más, casi seguro es esto:</p>
+<div class="card"><h3>Agua</h3><p>Cuando comes más hidratos de lo normal, el cuerpo guarda glucógeno, y cada gramo de glucógeno viene con unos 3 g de agua pegada. Un día de turrón y pan y ya tienes litros de agua extra dentro.</p></div>
+<div class="card"><h3>Sal</h3><p>La cena de Navidad lleva jamón, marisco, embutidos, salsas. La sal hace que el cuerpo retenga líquido. Tu cuerpo no lo está guardando como grasa, lo está guardando como agua.</p></div>
+<div class="card"><h3>Comida que sigue dentro</h3><p>Una comida grande pesa. Si te comes 2 kilos de comida y bebida, ese peso está en tu estómago y tus intestinos hasta que lo digieres. La báscula lo pesa igual.</p></div>
+<div class="card"><h3>Menos movimiento y más tarde</h3><p>Cenas tarde, duermes distinto, vas al baño distinto. Todo eso mueve el número unos cientos de gramos.</p></div>
+<div class="big"><b>≈ 7.700 kcal</b><span>es lo que tendrías que comer POR ENCIMA de lo que gastas para ganar 1 kg de grasa real</span></div>
+<p>Por eso una comida grande, o dos días de fiestas, no te dan 1 kg de grasa. El peso que sube suele bajar solo en unos días, cuando vuelves a tu rutina normal.</p>
+</div></section>
+
+<section id="calc"><div class="wrap">
+<div class="kicker">Parte 2</div>
+<h2>La calculadora <span class="hl">de la verdad</span></h2>
+<p>Marca lo que te has comido y bebido en un día de fiesta. Te digo cuánta grasa real podrías haber ganado como máximo. Las calorías son aproximadas.</p>
+<div class="calc">
+<div class="gasto">
+<label>Lo que gastas al día más o menos</label>
+<small>Si no lo sabes, deja 2.300. Es un número medio.</small>
+<div class="gval"><span id="gv">2300</span> kcal</div>
+<input type="range" id="gasto" min="1600" max="3400" step="50" value="2300">
+</div>
+<div id="lista"></div>
+<div class="gasto" style="margin-top:20px">
+<label>Lo que comiste el resto del día (desayuno, comida, merienda)</label>
+<small>Deja 1.800 si fue normal. Pon 0 si ese día solo fue la cena.</small>
+<div class="gval"><span id="rv">1800</span> kcal</div>
+<input type="range" id="resto" min="0" max="3000" step="50" value="1800">
+</div>
+<div class="res" id="res">
+<div class="row"><span>Comiste en total</span><b id="t1">0 kcal</b></div>
+<div class="row"><span>Gastaste</span><b id="t2">0 kcal</b></div>
+<div class="row"><span>Te pasaste en</span><b id="t3">0 kcal</b></div>
+<div class="fat" id="grasa">0 g</div>
+<div style="font-weight:700">de grasa real como máximo</div>
+<div class="bar"><i id="barra"></i></div>
+<div class="note" style="color:#555">La barra completa es 1 kg de grasa (7.700 kcal de más).</div>
+<div class="msg" id="msg"></div>
+</div>
+<button class="reset" id="reset">Borrar todo y empezar de nuevo</button>
+</div>
+</div></section>
+
+<section id="real"><div class="wrap">
+<div class="kicker">Parte 3</div>
+<h2>Para ganar 1 kg de grasa <span class="hl">de verdad</span></h2>
+<p>Esto es lo que tendrías que comerte además de lo que comes normalmente cada día, solo para llegar a esos 7.700 kcal de más:</p>
+<div class="eq">
+<div><b>7 tabletas</b><span>de turrón de 200 g</span></div>
+<div><b>51</b><span>polvorones</span></div>
+<div><b>55</b><span>cervezas de 330 ml</span></div>
+<div><b>77</b><span>copas de vino</span></div>
+<div><b>22</b><span>trozos de roscón</span></div>
+<div><b>103</b><span>bombones</span></div>
+</div>
+<p>Y todo eso, además de comer lo normal. No va a pasar en una cena ni en una semana de fiestas.</p>
+<div class="card"><h3>Para ser justos</h3><p>Si pasaras semanas comiendo muy por encima de lo que gastas, sí se acumula grasa. Por eso lo que importa es lo que haces la mayoría de los días, no tres comidas grandes en diciembre.</p></div>
+</div></section>
+
+<section id="hacer"><div class="wrap">
+<div class="kicker">Parte 4</div>
+<h2>Qué hacer <span class="hl">de verdad</span></h2>
+<div class="pasos">
+<div class="p"><div class="num">1</div><div><b>Disfruta sin culpa</b><p>Es Navidad. Come lo que te gusta, con quien quieres, sin mirar el reloj ni contar cada trozo.</p></div></div>
+<div class="p"><div class="num">2</div><div><b>No compensar</b><p>Ni saltarte comidas, ni castigarte con cardio, ni "detox". Si compensas, llegas con hambre a la siguiente comida y comes más. Es un círculo malo.</p></div></div>
+<div class="p"><div class="num">3</div><div><b>Al día siguiente, normal</b><p>Desayuno de siempre, comidas de siempre, proteína, verdura, agua. Sin dieta extra para "arreglarlo".</p></div></div>
+<div class="p"><div class="num">4</div><div><b>Muévete, pero sin castigo</b><p>Un paseo después de comer o al día siguiente. Para sentirte bien, no para quemar el turrón.</p></div></div>
+<div class="p"><div class="num">5</div><div><b>Duerme y bebe agua</b><p>Ayuda a que el cuerpo suelte el líquido antes.</p></div></div>
+<div class="p"><div class="num">6</div><div><b>Si te pesas, espera</b><p>El número de los primeros días no te dice nada de grasa. Si quieres mirarlo, hazlo pasada una semana de vuelta a la rutina, y mejor mirando la media de la semana que un solo día.</p></div></div>
+</div>
+<div class="big" style="margin-top:28px"><b>Una comida no te hace engordar.<br>Un día tampoco.</b><span>Lo que cuenta es lo que haces casi siempre.</span></div>
+</div></section>
+
+<footer><div class="wrap"><b>Ale Crespo</b><br><span class="note">@alecrespo.fit · Feliz Navidad</span></div></footer>
+
+<script>
+const ITEMS=[
+["Picoteo y entrantes",[
+["Jamón y queso, ración",350],["Gambas o marisco, ración",200],["Croquetas (4)",280],["Sopa o crema de Navidad, plato",250]]],
+["Plato principal",[
+["Cordero, pavo o carne con guarnición",700],["Pescado al horno con guarnición",450]]],
+["Dulces",[
+["Turrón, 1 trozo (30 g)",150],["Polvorón o mantecado",150],["Mazapán, 1 pieza",130],["Roscón, 1 trozo (100 g)",350],["Bombón",75],["Chocolate caliente, taza",250]]],
+["Bebidas",[
+["Copa de vino",100],["Copa de cava",85],["Cerveza de 330 ml",140],["Cubata o gin tonic",150],["Refresco, lata",140]]]
+];
+const L=document.getElementById('lista'),q={};
+ITEMS.forEach(([g,its])=>{
+  L.insertAdjacentHTML('beforeend','<div class="grupo">'+g+'</div>');
+  its.forEach(([n,k])=>{
+    const id='i'+Object.keys(q).length;q[id]={k:k,c:0};
+    L.insertAdjacentHTML('beforeend','<div class="item"><div class="n">'+n+'<small>'+k+' kcal cada uno</small></div><div class="ctr"><button data-id="'+id+'" data-d="-1" aria-label="Quitar">−</button><output id="o'+id+'">0</output><button data-id="'+id+'" data-d="1" aria-label="Añadir">+</button></div></div>');
+  });
+});
+const f=n=>Math.round(n).toLocaleString('es-ES');
+function calc(){
+  const gasto=+document.getElementById('gasto').value,resto=+document.getElementById('resto').value;
+  document.getElementById('gv').textContent=f(gasto);document.getElementById('rv').textContent=f(resto);
+  let extra=0;for(const id in q){extra+=q[id].k*q[id].c;document.getElementById('o'+id).textContent=q[id].c}
+  const total=extra+resto,exc=total-gasto,fat=Math.max(0,exc)/7700*1000;
+  document.getElementById('t1').textContent=f(total)+' kcal';
+  document.getElementById('t2').textContent=f(gasto)+' kcal';
+  document.getElementById('t3').textContent=(exc>0?'+':'')+f(exc)+' kcal';
+  document.getElementById('grasa').textContent=f(fat)+' g';
+  document.getElementById('barra').style.width=Math.min(100,fat/10)+'%';
+  let m;
+  if(extra===0)m='Marca arriba lo que te has comido y mira el resultado.';
+  else if(exc<=0)m='No te pasaste de lo que gastas, así que cero grasa. Lo que veas en la báscula es agua, sal y comida dentro.';
+  else if(fat<300)m='Como mucho unos cientos de gramos de grasa, y eso en el peor caso. El resto del peso que ves es agua y comida que aún no has digerido.';
+  else if(fat<700)m='Un día muy cargado. Aun así no llega a 1 kg de grasa, ni de lejos, y con unos días normales después queda en poco.';
+  else m='Es un día enorme. Aun así, un solo día así no llega a 1 kg de grasa, y con los días normales de después se queda en poco.';
+  document.getElementById('msg').textContent=m;
+}
+L.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=q[b.dataset.id];o.c=Math.max(0,o.c+ +b.dataset.d);calc()});
+document.getElementById('gasto').addEventListener('input',calc);
+document.getElementById('resto').addEventListener('input',calc);
+document.getElementById('reset').addEventListener('click',()=>{for(const id in q)q[id].c=0;document.getElementById('gasto').value=2300;document.getElementById('resto').value=1800;calc()});
+calc();
+</script>
+</body></html>
